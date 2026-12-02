@@ -5,6 +5,8 @@ type Stage = 'begin' | 'offering' | 'releasing' | 'complete';
 
 const RELEASE_MS = 3600;
 const COFFEE_URL = 'https://apoie.serignolli.com/';
+const AUTHOR_URL = 'https://serignolli.com/?from=ritual-esquecimento';
+const REPO_URL = 'https://github.com/Serignolli/ritual-esquecimento';
 
 const translations = {
   en: {
@@ -23,6 +25,12 @@ const translations = {
     anotherRitual: 'Begin another ritual',
     thankScribe: 'Thank the scribe with a coffee',
     languageLabel: 'Switch language',
+    aboutTitle: 'About the ritual',
+    about1: 'The Ritual of Forgetting is a small digital ceremony for saying goodbye to a memory that weighs on you. You write the memory as an offering, give it to the void and watch the words dissolve in flames, one by one, until nothing is left on the screen. It takes less than a minute.',
+    about2: 'It is not therapy and it does not promise to erase anything from your mind. It is a symbolic gesture, like writing on a piece of paper and burning it: giving shape to what bothers you and marking the moment of letting go.',
+    about3: 'What you write is never saved or sent anywhere. It stays in your browser and disappears when the ritual ends. It works on a computer or a phone, in English or Portuguese, with no sign-up. Take a deep breath before you begin, and write without hurry.',
+    madeBy: 'Made by',
+    sourceCode: 'Source code on GitHub',
   },
   pt: {
     pageTitle: 'Ritual do Esquecimento',
@@ -40,6 +48,12 @@ const translations = {
     anotherRitual: 'Iniciar outro ritual',
     thankScribe: 'Agradeça ao escriba com um café',
     languageLabel: 'Trocar idioma',
+    aboutTitle: 'Sobre o ritual',
+    about1: 'O Ritual do Esquecimento é uma pequena cerimônia digital para se despedir de uma lembrança que pesa. Você escreve a memória como uma oferenda, entrega ao vazio e assiste às palavras se desfazerem em chamas, uma por uma, até não sobrar nada na tela. Leva menos de um minuto.',
+    about2: 'Não é terapia e não promete apagar nada da cabeça. É um gesto simbólico, como escrever num papel e queimar: dar forma ao que incomoda e marcar o momento de deixar ir.',
+    about3: 'O que você escreve não é salvo nem enviado para lugar nenhum. Fica só no seu navegador e some quando o ritual termina. Funciona no computador e no celular, em português ou em inglês, sem cadastro. Respire fundo antes de começar e escreva sem pressa.',
+    madeBy: 'Feito por',
+    sourceCode: 'Código aberto no GitHub',
   },
 } satisfies Record<Language, Record<string, string>>;
 
@@ -200,6 +214,26 @@ function App() {
           </section>
         )}
       </main>
+
+      {stage === 'begin' && (
+        <footer className="relative z-10 mx-auto max-w-2xl px-6 pb-24 text-center text-lg leading-relaxed text-violet-200/70 sm:text-xl">
+          <h2 className="title text-2xl sm:text-3xl">{t.aboutTitle}</h2>
+          <p className="mt-6">{t.about1}</p>
+          <p className="mt-4">{t.about2}</p>
+          <p className="mt-4">{t.about3}</p>
+          <p className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <span>
+              {t.madeBy}{' '}
+              <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer" className="coffee-link">
+                Gabriel Moreno Serignolli
+              </a>
+            </span>
+            <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="coffee-link">
+              {t.sourceCode}
+            </a>
+          </p>
+        </footer>
+      )}
     </div>
   );
 }
